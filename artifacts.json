@@ -1,0 +1,20 @@
+{
+  "source": "Campus-Network-main.zip supplied on 2026-10-23; no Git history included",
+  "artifacts": [
+    {
+      "name": "Project (1).pkt",
+      "size_bytes": 202124,
+      "sha256": "afd66e0a7409f5d53ba310f0c3dfdca5f9d908179587ca9e3eca5bfedcdfe366"
+    },
+    {
+      "name": "Project Copy.pkt",
+      "size_bytes": 138107,
+      "sha256": "be47d2dabef3121b7c1df20dd2c982cd5922d07381e3bf2355a3590e50ffdade"
+    },
+    {
+      "name": "Project.pkt",
+      "size_bytes": 148736,
+      "sha256": "fbb541cd1fbbe29836092bc3a7ab73f4716d4112a58d8519e3a8591a38757a73"
+    }
+  ]
+}
