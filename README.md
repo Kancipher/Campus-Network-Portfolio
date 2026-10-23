@@ -83,8 +83,8 @@ incident-response automation or compliance is supported by the current evidence.
 
 ## Development and collaboration
 
-The proposed [workflow](.github/workflows/artifact-checks.yml) checks artifact
-identity and Python compilation. A hosted run has not been observed; it does not
+The configured [workflow](.github/workflows/artifact-checks.yml) checks artifact
+identity and Python compilation. It does not
 launch Packet Tracer or test network connectivity. See [verification record](docs/VALIDATION.md)
 for local positive and negative checks.
 
