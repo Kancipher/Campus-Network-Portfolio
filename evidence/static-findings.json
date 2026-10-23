@@ -1,0 +1,318 @@
+{
+  "project-1.json": [
+    {
+      "code": "GUEST_INTERNAL_HTTPS",
+      "device": "Router-Gateway-University",
+      "detail": "GigabitEthernet0/0.90: ingress ACL layer permits guest HTTPS to management"
+    },
+    {
+      "code": "GUEST_INTERNAL_HTTPS",
+      "device": "Router-Small-Campus",
+      "detail": "GigabitEthernet0/0.90: ingress ACL layer permits guest HTTPS to management"
+    },
+    {
+      "code": "GUEST_UNBOUND",
+      "device": "Router-Small-Campus",
+      "detail": "GigabitEthernet0/0.90: no IPv4 ingress ACL attached"
+    },
+    {
+      "code": "ROUTE_TYPO",
+      "device": "Research Facility",
+      "detail": "Static next hop 10.1.20.9 differs from connected ISP peer 10.20.1.9"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Bulid-D",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Library",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Build-B",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Build-C",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Main-Campus",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "DHCP_RANGE",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool has an invalid host range for 10.20.60.0/24"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool overlaps saved address of DHCP-Server; inspect reservations"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool overlaps saved address of AAA; inspect reservations"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool overlaps saved address of SysLog; inspect reservations"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool VLAN200_Management_small overlaps saved address of WLC_Small_Campus; inspect reservations"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool VLAN200_Management_main overlaps saved address of WLC_Main_Campus; inspect reservations"
+    },
+    {
+      "code": "DNS_DISABLED",
+      "device": "DHCP-Server",
+      "detail": "Active DHCP pools advertise this server as DNS, but saved DNS service is disabled"
+    },
+    {
+      "code": "LINK_LOCAL",
+      "device": "SCI&ENG_Faculty_Laptop",
+      "detail": "Saved IPv4 address 169.254.75.128 is link-local; DHCP success not established"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "Switch",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "LINK_LOCAL",
+      "device": "Business_Student_Laptop",
+      "detail": "Saved IPv4 address 169.254.200.216 is link-local; DHCP success not established"
+    },
+    {
+      "code": "LINK_LOCAL",
+      "device": "Student_Laptop",
+      "detail": "Saved IPv4 address 169.254.164.56 is link-local; DHCP success not established"
+    },
+    {
+      "code": "WLAN_ZONE",
+      "device": "WLC_Small_Campus",
+      "detail": "WLAN guestnets uses VLAN 0; inspect untagged/management placement"
+    },
+    {
+      "code": "WLAN_ZONE",
+      "device": "WLC_Small_Campus",
+      "detail": "WLAN staffnets uses VLAN 200; inspect untagged/management placement"
+    },
+    {
+      "code": "LINK_LOCAL",
+      "device": "Guest_Laptop",
+      "detail": "Saved IPv4 address 169.254.36.38 is link-local; DHCP success not established"
+    },
+    {
+      "code": "LINK_LOCAL",
+      "device": "Staff_Laptop",
+      "detail": "Saved IPv4 address 169.254.229.202 is link-local; DHCP success not established"
+    },
+    {
+      "code": "INTERSWITCH_PORTFAST",
+      "device": "SW-Build-A",
+      "detail": "FastEthernet0/1 connects to SW-Main-Campus with PortFast trunk enabled"
+    },
+    {
+      "code": "INTERSWITCH_PORTFAST",
+      "device": "SW-Main-Campus",
+      "detail": "FastEthernet0/2 connects to SW-Build-A with PortFast trunk enabled"
+    },
+    {
+      "code": "INTERSWITCH_PORTFAST",
+      "device": "SW-Build-B",
+      "detail": "FastEthernet0/1 connects to SW-Main-Campus with PortFast trunk enabled"
+    },
+    {
+      "code": "INTERSWITCH_PORTFAST",
+      "device": "SW-Main-Campus",
+      "detail": "FastEthernet0/3 connects to SW-Build-B with PortFast trunk enabled"
+    },
+    {
+      "code": "INTERSWITCH_PORTFAST",
+      "device": "SW-Build-C",
+      "detail": "FastEthernet0/1 connects to SW-Main-Campus with PortFast trunk enabled"
+    },
+    {
+      "code": "INTERSWITCH_PORTFAST",
+      "device": "SW-Main-Campus",
+      "detail": "FastEthernet0/4 connects to SW-Build-C with PortFast trunk enabled"
+    },
+    {
+      "code": "SERVER_TRUNK",
+      "device": "SW-Build-C",
+      "detail": "FastEthernet0/2 to Web Server is trunk; check endpoint tagging and intended server VLAN"
+    },
+    {
+      "code": "DHCP_SERVER_UNTRUSTED",
+      "device": "SW-Build-C",
+      "detail": "FastEthernet0/3: legitimate DHCP server connected to untrusted snooping port"
+    }
+  ],
+  "project-copy.json": [
+    {
+      "code": "GUEST_INTERNAL_HTTPS",
+      "device": "Router-Gateway-University",
+      "detail": "GigabitEthernet0/0.90: ingress ACL layer permits guest HTTPS to management"
+    },
+    {
+      "code": "GUEST_UNBOUND",
+      "device": "Router-Gateway-University",
+      "detail": "GigabitEthernet0/0.90: no IPv4 ingress ACL attached"
+    },
+    {
+      "code": "GUEST_INTERNAL_HTTPS",
+      "device": "Router-Small-Campus",
+      "detail": "GigabitEthernet0/0.90: ingress ACL layer permits guest HTTPS to management"
+    },
+    {
+      "code": "GUEST_UNBOUND",
+      "device": "Router-Small-Campus",
+      "detail": "GigabitEthernet0/0.90: no IPv4 ingress ACL attached"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "Research Facility",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "ISP",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Bulid-D",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "DHCP_RANGE",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool has an invalid host range for 10.20.60.0/24"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool overlaps saved address of DHCP-Server; inspect reservations"
+    },
+    {
+      "code": "DNS_DISABLED",
+      "device": "DHCP-Server",
+      "detail": "Active DHCP pools advertise this server as DNS, but saved DNS service is disabled"
+    }
+  ],
+  "project.json": [
+    {
+      "code": "SAVE_DRIFT",
+      "device": "Router-Gateway-University",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "GUEST_INTERNAL_HTTPS",
+      "device": "Router-Gateway-University",
+      "detail": "GigabitEthernet0/0.90: ingress ACL layer permits guest HTTPS to management"
+    },
+    {
+      "code": "GUEST_UNBOUND",
+      "device": "Router-Gateway-University",
+      "detail": "GigabitEthernet0/0.90: no IPv4 ingress ACL attached"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "Router-Small-Campus",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "GUEST_INTERNAL_HTTPS",
+      "device": "Router-Small-Campus",
+      "detail": "GigabitEthernet0/0.90: ingress ACL layer permits guest HTTPS to management"
+    },
+    {
+      "code": "GUEST_UNBOUND",
+      "device": "Router-Small-Campus",
+      "detail": "GigabitEthernet0/0.90: no IPv4 ingress ACL attached"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "Research Facility",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "ISP",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Bulid-D",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Library",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Build-A",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "SAVE_DRIFT",
+      "device": "SW-Build-C",
+      "detail": "Saved running and startup configurations differ"
+    },
+    {
+      "code": "DHCP_RANGE",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool has an invalid host range for 10.20.60.0/24"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool overlaps saved address of DHCP-Server; inspect reservations"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool serverPool overlaps saved address of AAA; inspect reservations"
+    },
+    {
+      "code": "DHCP_COLLISION_RISK",
+      "device": "DHCP-Server",
+      "detail": "Pool VLAN200_Management_main overlaps saved address of Wireless LAN Controller4; inspect reservations"
+    },
+    {
+      "code": "DNS_DISABLED",
+      "device": "DHCP-Server",
+      "detail": "Active DHCP pools advertise this server as DNS, but saved DNS service is disabled"
+    },
+    {
+      "code": "LINK_LOCAL",
+      "device": "SCI&ENG_staff",
+      "detail": "Saved IPv4 address 169.254.3.205 is link-local; DHCP success not established"
+    },
+    {
+      "code": "LINK_LOCAL",
+      "device": "Laptop0",
+      "detail": "Saved IPv4 address 169.254.75.128 is link-local; DHCP success not established"
+    },
+    {
+      "code": "SERVER_TRUNK",
+      "device": "SW-Build-C",
+      "detail": "FastEthernet0/2 to Web Server is trunk; check endpoint tagging and intended server VLAN"
+    }
+  ]
+}
