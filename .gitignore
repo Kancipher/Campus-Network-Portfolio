@@ -4,3 +4,5 @@ __pycache__/
 .env
 *.pkt~
 local-evidence/
+private-extraction/
+*.xml

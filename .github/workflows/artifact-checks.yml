@@ -1,4 +1,4 @@
-name: Artifact integrity
+name: Offline network review
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -11,4 +11,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/verify_artifacts.py
-      - run: python -m compileall -q tools
+      - name: Install system container-decoding dependency
+        run: sudo apt-get update && sudo apt-get install -y libgcrypt20
+      - run: python tools/inspect_packettracer.py --check
+      - run: python tools/audit_snapshot.py --check
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q tools tests

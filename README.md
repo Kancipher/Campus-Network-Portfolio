@@ -1,103 +1,109 @@
-# Campus Network — Packet Tracer Project Archive
+# Campus Network — Configuration and Security Review
 
-Three Cisco Packet Tracer network snapshots preserved from a supplied course-project
-archive. This revision adds clear artifact identities, a reproducible integrity
-check, and an inspection plan so the design can be reviewed without guessing which
-file is authoritative.
+A Cisco Packet Tracer course-project archive containing a main campus, smaller
+campus, ISP and research network. The portfolio revision extracts the actual saved
+topology and IOS configurations, reproduces guest-ACL defects with offline tests,
+and provides device-specific repair candidates.
 
-**Verification status:** the three files are distinct and match their recorded
-SHA-256 hashes. Their topology and embedded configurations have not been opened in
-Packet Tracer during this review. Routing, VLANs, ACLs, DHCP, redundancy and security
-controls are therefore **unverified**, rather than advertised as implemented.
+**Status:** saved configurations inspected; 12 offline tests passed. Original
+`.pkt` files are unchanged. Repair commands are prepared, not applied in Packet
+Tracer. No live forwarding, VPN, wireless or convergence test has been executed.
 
-## Supplied artifacts
+## What is in the project?
 
-| File | Bytes | Status |
-| --- | ---: | --- |
-| `Project.pkt` | 148,736 | Preserved unchanged; purpose/version unknown |
-| `Project (1).pkt` | 202,124 | Preserved unchanged; purpose/version unknown |
-| `Project Copy.pkt` | 138,107 | Preserved unchanged; purpose/version unknown |
+| Snapshot | Packet Tracer version | Devices | Stored cables |
+| --- | --- | ---: | ---: |
+| `Project.pkt` | 8.2.2.0400 | 30 | 25 |
+| `Project (1).pkt` | 8.2.2.0400 | 46 | 37 |
+| `Project Copy.pkt` | 8.2.2.0400 | 33 | 29 |
 
-The archive contains no README, report, topology image, device configuration
-exports, license or Git history. File names and byte sizes cannot establish which
-snapshot is latest, complete, correct or best. No file was renamed or chosen as a
-canonical final submission.
+`Project (1).pkt` is the current **analysis candidate**, with four routers, eight
+switches, five servers, two wireless controllers, four lightweight APs, fifteen
+PCs, five laptops and three power devices. Its richer contents do not prove that
+it was the final submission. Source identities are in [artifacts.json](artifacts.json).
 
-## Purpose and technologies
+## Architecture and contributions
 
-The supplied project name identifies a campus-network simulation. Cisco Packet
-Tracer is the simulation format/tool; Python 3.12 is used only by the added
-artifact checker, and GitHub Actions can repeat that check. No Python code builds
-or configures the simulated network. Device models, network requirements,
-addressing plan and component interactions still need to be recovered from the
-snapshots. A topology diagram will be added only after it can match the actual file.
+Saved configuration demonstrates router-on-a-stick VLAN routing, static routes,
+central DHCP relay, RADIUS/SSH management configuration, named IPv4 ACLs, DHCP
+snooping, ARP inspection, port-security settings and a site-to-site IPsec design.
+Presence of configuration is different from successful operation. The review found
+important mistakes alongside those design elements.
 
-## Inspect the project
+See the [actual topology, cable map and addressing](docs/TOPOLOGY.md), and the
+[prioritized configuration review](docs/NETWORK_REVIEW.md). This revision adds:
 
-1. Obtain Packet Tracer through [Cisco Networking Academy](https://www.netacad.com/learning-collections/cisco-packet-tracer).
-2. Work on a copy of each snapshot; leave the original three files unchanged.
-3. Open each `.pkt` through **File → Open**. Record your Packet Tracer version and
-   any compatibility warning; the original required version is unknown.
-4. Inspect the Logical workspace and each device's configuration/CLI. Save a genuine
-   topology screenshot and sanitized configuration exports before making changes.
-5. Establish the intended reachability policy, then perform the checks in
-   [VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md). Record both permitted and prohibited
-   flows; successful ping alone does not establish segmentation or security.
+- A read-only, authenticated container extractor using Python and system libgcrypt.
+- Sanitized saved-config evidence for all three snapshots; credentials, device
+  identifiers, user profiles and command history are excluded from generated output.
+- A strict, limited IPv4 ACL model with positive and negative regression cases.
+- Four device-specific IOS repair candidates and an exact GUI repair checklist.
+- Repeatable evidence and tests in a read-only GitHub Actions workflow.
 
-Packet Tracer is not installed in the current environment, and native app access
-is unavailable. No simulator result, screenshot or device configuration is fabricated.
+The original network design predates this revision. Team/member attribution still
+needs confirmation; see [provenance](docs/PROVENANCE.md). No license is assigned.
 
-## Verify file identity
+## Confirmed problems and repair status
 
-From the repository root, using Python 3.12; no third-party package is required:
+| Finding in `Project (1).pkt` | Prepared response |
+| --- | --- |
+| Main guest ACL permits HTTP/HTTPS before its campus deny | Replacement ACL with narrow DHCP/DNS exceptions before campus isolation |
+| Small-campus guest interface has no ingress ACL | Explicit guest ACL attachment; faculty ACL attachment also supplied |
+| Small staff WLAN uses management VLAN 200; guest WLAN uses VLAN 0 | GUI mapping corrections to staff 80 and guest 90 |
+| Legitimate DHCP-server switch port is untrusted under DHCP snooping | Targeted trust setting on SW-Build-C Fa0/3 |
+| DHCP advertises a DNS service saved as disabled | DNS enable/record validation checklist |
+| Research router has an extra route via mistyped `10.1.20.9` | Remove that exact route, preserving the correct route |
+
+Further findings include management ACL direction, server access-port configuration,
+an invalid DHCP pool, address-collision risks, PortFast on inter-switch trunks and
+running/startup differences. Read the review before applying any candidate.
+
+## Reproduce the offline review
+
+Requirements: Python 3.12 and system **libgcrypt >= 1.9** with EAX support. No pip
+packages, Packet Tracer installation, router image, packet sockets or network
+access are required for these commands. Debian/Ubuntu package: `libgcrypt20`.
+The current extractor supports this project's modern containers, not every `.pkt`
+version or every possible XML schema.
+
+From the repository root:
 
 ```bash
 python tools/verify_artifacts.py
+python tools/inspect_packettracer.py --check
+python tools/audit_snapshot.py --check
+python -m unittest discover -s tests -v
 ```
 
-Observed output:
+Observed: three source identities match, three evidence files reproduce, static
+findings reproduce, and **12 tests pass**. Tests include tampered-container rejection,
+credential redaction, original ACL bypass reproduction, candidate allow/deny flows,
+implicit deny, rule ordering and rejection of unsupported ACL syntax. See
+[validation results](docs/VALIDATION.md) for the exact boundary of these checks.
 
-```text
-PASS: 3 snapshot identities match. Packet Tracer behavior remains unverified.
-```
+To regenerate sanitized evidence deliberately, omit `--check` on the extractor and
+auditor, inspect the diff for sensitive content, then rerun the checks. The raw
+decoded XML is held in memory and is never written by the tool.
 
-The checker compares byte sizes/SHA-256 hashes, rejects missing/changed snapshots
-and reports unexpected root-level `.pkt` files. It also rejects symlinks and unsafe
-or duplicate manifest filenames. [artifacts.json](artifacts.json) records the exact
-baseline. A matching hash does not mean a file is valid or its network is correct.
-If you deliberately revise a snapshot, retain the original, name the new version
-clearly, and review an updated manifest with the corresponding configuration diff.
+## Apply and test in Packet Tracer
 
-## Security review boundary
+Use a disposable copy of `Project (1).pkt` with Packet Tracer 8.2.2 or a compatible
+release. Follow [remediation instructions](remediation/README.md), then the
+[simulator test plan](docs/VALIDATION_PLAN.md). No script logs into devices or
+applies commands automatically. Export sanitized post-change configurations and
+save the revised `.pkt` under a new name only after testing. Keep the three
+historical originals and update the manifest deliberately for new artifacts.
 
-Binary `.pkt` files may contain device credentials, addresses or personal metadata.
-They have not been decoded or credential-audited here. Keep a new imported
-repository private until its content and publication rights have been checked.
-Do not publish passwords, SNMP communities or private keys in configuration exports.
+## Limitations and portfolio value
 
-A future audit should inspect management access, SSH/Telnet settings, account and
-privilege configuration, ACL direction/order, VLAN/trunk boundaries, routing,
-unnecessary services and configuration persistence. These are review topics, not
-claims about what the supplied files implement. No claim of cloud security, IAM,
-incident-response automation or compliance is supported by the current evidence.
+The ACL model is a small static reasoning tool, not a network emulator. It does
+not model routing, L2 forwarding, return traffic, NAT, IPsec, wireless association,
+DHCP exchanges or TCP sessions. A modeled permit does not prove reachability.
+The prepared fixes have not been accepted by the simulated CLI or saved in `.pkt`.
+Management protection and legacy VPN settings still require further repair.
 
-## Development and collaboration
-
-The configured [workflow](.github/workflows/artifact-checks.yml) checks artifact
-identity and Python compilation. It does not
-launch Packet Tracer or test network connectivity. See [verification record](docs/VALIDATION.md)
-for local positive and negative checks.
-
-Preserve all three original snapshots. Add evidence for the selected version,
-explain changes in a dedicated branch, and review any manifest changes. Configuration
-exports and simulator observations are more useful than an invented generic campus
-diagram. [PROVENANCE.md](docs/PROVENANCE.md) describes the source/attribution limits.
-No license was supplied or assigned.
-
-## Highest-value next work
-
-Recover the author/team, individual contributions and course requirements, open all three files, select the
-canonical design based on observed contents, export sanitized per-device configs,
-and capture topology plus positive/negative flow tests. Only then repair confirmed
-configuration defects. Until that work is complete, this is a secondary portfolio
-artifact rather than a featured cybersecurity project.
+The repository remains private because the unchanged historical `.pkt` files
+contain credentials and metadata. Sanitized evidence does not sanitize those
+binaries. Its strongest role fit is Network Security / junior security engineering;
+feature it only after simulator evidence, publication review and contribution
+attribution are complete.

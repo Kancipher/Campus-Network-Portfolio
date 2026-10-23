@@ -1,6 +1,6 @@
 # Simulator inspection and validation plan
 
-Every check below is **NOT EXECUTED**. Apply only those relevant to the actual
+Every simulator check below is **NOT EXECUTED**. Saved topology/configuration has now been extracted offline; see [TOPOLOGY.md](TOPOLOGY.md) and [NETWORK_REVIEW.md](NETWORK_REVIEW.md). Apply only those relevant to the actual
 snapshots; an absent feature is not automatically a defect unless requirements
 call for it. Do not save a modified snapshot over the source files.
 
@@ -39,4 +39,4 @@ alone cannot prove ACL correctness for other ports or flows.
 For each observed test retain: date, snapshot SHA, app version, topology/config
 revision, expected result established beforehand, actual result, screenshot/log
 path and limitations. Keep failures and ambiguous results. Do not create synthetic
-“passed” rows or a topology diagram before observing the actual design.
+“passed” rows. The extracted topology diagram reflects stored cables, not simulator execution.
