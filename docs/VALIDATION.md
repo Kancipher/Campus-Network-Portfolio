@@ -13,5 +13,6 @@ differ, which establishes different byte content, not different functioning desi
 | Add unexpected `.pkt` to disposable copy | Rejected, exit 1 |
 
 These are artifact integrity checks. They are not routing, security, simulator
-compatibility or device configuration tests. The proposed hosted workflow has not
-been executed. No network configuration was changed and no `.pkt` was rewritten.
+compatibility or device configuration tests. The initial hosted push and pull-request checks passed after import on October 23,
+2026: https://github.com/Kancipher/Campus-Network-Portfolio/pull/1 .
+Those hosted checks also verify identities/compilation only. No network configuration was changed and no `.pkt` was rewritten.

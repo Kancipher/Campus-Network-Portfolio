@@ -39,7 +39,8 @@ DevSecOps/AppSec and GRC competencies are not demonstrated by file names alone.
 Suggested description: “Campus-network Packet Tracer snapshots with provenance,
 artifact verification and an explicit simulator validation plan.”
 Suggested topics: packet-tracer, network-simulation, networking, student-project.
-Metadata changes are proposed, not published.
+The description and topics are used for the standalone private portfolio copy;
+the original fork is untouched.
 
 Future work: recover team/contribution records; inspect all snapshots; choose the canonical
 version; obtain actual topology/config exports and test evidence; fix demonstrated
