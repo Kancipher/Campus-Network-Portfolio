@@ -1,0 +1,7 @@
+Main guest -> management HTTPS: saved=permit, candidate=deny
+Main guest -> designated DNS UDP: candidate=permit
+Main guest -> external HTTPS: candidate=permit
+Small guest -> management HTTPS: saved=permit, candidate=deny
+Small guest -> designated DNS UDP: candidate=permit
+Small guest -> external HTTPS: candidate=permit
+ACL-layer model only; no packet forwarding or simulator test was run.
